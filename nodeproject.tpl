@@ -8,13 +8,12 @@ server {
         listen      %ip%:%web_port%;
         server_name %domain_idn% %alias_idn%;
         root        %sdocroot%;
+
+        include %home%/%user%/conf/web/%domain%/nginx.forcessl.conf*;
+
         location ~ /\.(?!well-known\/) {
                 deny all;
                 return 404;
-        }
-
-        location ~ /.well-known {
-                allow all;
         }
 
         location / {

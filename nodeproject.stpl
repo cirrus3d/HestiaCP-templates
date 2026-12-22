@@ -24,10 +24,6 @@ server {
                 return 404;
         }
 
-        location ~ /.well-known {
-                allow all;
-        }
-
         location / {
                 root %home%/%user%/web/%domain%/public_html/MyApp/build;
                 try_files $uri $uri/ /index.html;
